@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills | Khushi Kankheria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ─── SKILLS PAGE FULL REDESIGN ─── */
+
+    body.skills-page {
+      background: linear-gradient(180deg, #050505 0%, #070b16 52%, #0b1020 100%);
+      color: #f0f2f5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Background Layer ── */
+    .sk-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sk-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 100%);
+      animation: skGridDrift 28s linear infinite;
+    }
+
+    @keyframes skGridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 72px 72px; }
+    }
+
+    .sk-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: skBlobFloat 20s ease-in-out infinite;
+    }
+    .sk-blob-1 { width: 380px; height: 380px; top: -5%; left: 5%; background: radial-gradient(circle, rgba(255,120,30,0.5), transparent 70%); }
+    .sk-blob-2 { width: 440px; height: 440px; top: 10%; right: 4%; background: radial-gradient(circle, rgba(140,50,255,0.45), transparent 70%); animation-delay: -7s; }
+    .sk-blob-3 { width: 340px; height: 340px; bottom: 10%; left: 20%; background: radial-gradient(circle, rgba(50,120,255,0.4), transparent 70%); animation-delay: -13s; }
+    .sk-blob-4 { width: 280px; height: 280px; bottom: 5%; right: 15%; background: radial-gradient(circle, rgba(255,50,130,0.35), transparent 70%); animation-delay: -4s; }
+
+    @keyframes skBlobFloat {
+      0%,100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(18px,-22px) scale(1.04); }
+      66%      { transform: translate(-12px,16px) scale(0.97); }
+    }
+
+    .sk-particles { position: absolute; inset: 0; }
+    .sk-particle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--sz);
+      height: var(--sz);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9), transparent 70%);
+      box-shadow: 0 0 10px var(--gl);
+      opacity: 0.5;
+      animation: skPartFloat var(--dur) ease-in-out infinite;
+    }
+    @keyframes skPartFloat {
+      0%,100% { transform: translateY(0); opacity:0.5; }
+      50%      { transform: translateY(-18px); opacity: 0.9; }
+    }
+
+    .sk-neon-line {
+      position: absolute;
+      height: 1px;
+      opacity: 0.18;
+    }
+    .sk-neon-line-1 { top: 32%; left: 0; right: 0; background: linear-gradient(90deg, transparent, rgba(255,120,30,0.8), transparent); }
+    .sk-neon-line-2 { top: 68%; left: 0; right: 0; background: linear-gradient(90deg, transparent, rgba(140,50,255,0.8), transparent); }
+
+    /* Mouse glow */
+    .sk-mouse-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,120,30,0.1) 0%, rgba(140,50,255,0.06) 40%, transparent 70%);
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%,-50%);
+      transition: left 0.1s, top 0.1s;
+      mix-blend-mode: screen;
+    }
+
+    /* ── Site Header Override ── */
+    body.skills-page .site-header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 14px 20px 0;
+      background: transparent;
+    }
+
+    body.skills-page .header-inner {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8,11,22,0.82), rgba(10,13,26,0.62));
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+      backdrop-filter: blur(28px);
+    }
+
+    body.skills-page .nav-link[data-page="skills"] {
+      color: #ffe4c4;
+      background: linear-gradient(135deg, rgba(255,122,24,0.18), rgba(168,85,247,0.18));
+      box-shadow: 0 0 0 1px rgba(255,122,24,0.18), 0 0 22px rgba(168,85,247,0.18);
+    }
+
+    body.skills-page .nav-link[data-page="skills"]::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff8a20;
+      box-shadow: 0 0 8px rgba(255,138,32,0.8);
+    }
+
+    /* ── Main layout ── */
+    body.skills-page main {
+      position: relative;
+      z-index: 2;
+    }
+
+    body.skills-page .sk-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Floating Orbs ── */
+    .sk-orb {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.15), rgba(255,255,255,0.05) 40%, rgba(10,12,24,0.5) 70%, rgba(6,8,18,0.8));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.1),
+        inset -2px -2px 8px rgba(255,255,255,0.04),
+        0 0 30px var(--orb-glow, rgba(255,255,255,0.1)),
+        0 8px 32px rgba(0,0,0,0.5);
+      backdrop-filter: blur(16px);
+      animation: skOrbFloat var(--orb-dur, 11s) ease-in-out infinite;
+      animation-delay: var(--orb-delay, 0s);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .sk-orb::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+
+    .sk-orb::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 34%;
+      height: 18%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    @keyframes skOrbFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      35%      { transform: translateY(-18px) rotate(4deg); }
+      70%      { transform: translateY(10px) rotate(-3deg); }
+    }
+
+    /* Orb positions */
+    .sk-orb-1  { width:88px; height:88px; font-size:42px; top:120px; left:26px; --orb-glow:rgba(255,190,60,0.25); --orb-dur:11s; }
+    .sk-orb-2  { width:96px; height:96px; font-size:46px; top:108px; right:260px; --orb-glow:rgba(255,100,30,0.28); --orb-dur:13s; --orb-delay:-2s; }
+    .sk-orb-3  { width:86px; height:86px; font-size:40px; top:320px; left:130px; --orb-glow:rgba(200,80,255,0.3); --orb-dur:9.5s; --orb-delay:-4s; }
+    .sk-orb-4  { width:82px; height:82px; font-size:38px; top:280px; right:40px; --orb-glow:rgba(140,50,255,0.3); --orb-dur:14s; --orb-delay:-1s; }
+    .sk-orb-5  { width:92px; height:92px; font-size:44px; bottom:240px; left:28px; --orb-glow:rgba(255,80,50,0.3); --orb-dur:10.5s; --orb-delay:-6s; }
+    .sk-orb-6  { width:80px; height:80px; font-size:38px; bottom:130px; right:30px; --orb-glow:rgba(255,220,60,0.28); --orb-dur:12s; --orb-delay:-3s; }
+    .sk-orb-7  { width:84px; height:84px; font-size:40px; bottom:320px; right:200px; --orb-glow:rgba(100,160,255,0.28); --orb-dur:10s; --orb-delay:-8s; }
+    .sk-orb-8  { width:78px; height:78px; font-size:36px; top:520px; left:60px; --orb-glow:rgba(80,200,255,0.25); --orb-dur:15s; --orb-delay:-5s; }
+
+    /* ── Hero ── */
+    .sk-hero {
+      padding-top: 88px;
+      padding-bottom: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .sk-hero-title {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(3.4rem, 6.5vw, 6.4rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+    }
+
+    .sk-hero-title .t-white { color: #ffffff; }
+    .sk-hero-title .t-grad {
+      background: linear-gradient(120deg, #ffffff 0%, #ffb14d 28%, #ff7a2e 50%, #c15cff 76%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sk-hero-divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #ff9030, #c060ff);
+      border-radius: 99px;
+      margin: 0 auto 18px;
+      box-shadow: 0 0 12px rgba(255,144,48,0.5);
+    }
+
+    .sk-hero-sub {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 15px;
+      color: rgba(200,208,228,0.78);
+      line-height: 1.7;
+    }
+
+    /* ── 3-Column Card Grid ── */
+    .sk-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .sk-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 28px 22px 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.07) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(14,14,28,0.94), rgba(8,10,18,0.96));
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+      backdrop-filter: blur(28px);
+      overflow: hidden;
+      transition: transform 280ms cubic-bezier(.34,1.56,.64,1), box-shadow 280ms ease, border-color 280ms ease;
+    }
+
+    /* Animated neon border streak */
+    .sk-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.05) 100%);
+      opacity: 0;
+      transition: opacity 240ms ease;
+      pointer-events: none;
+    }
+
+    .sk-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-streak, rgba(255,144,48,0.8)), transparent);
+      border-radius: 999px;
+      animation: skStreak 4s ease-in-out infinite;
+      animation-delay: var(--streak-delay, 0s);
+    }
+
+    @keyframes skStreak {
+      0%   { left: -60%; opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { left: 160%; opacity: 0; }
+    }
+
+    .sk-card:hover { transform: translateY(-8px); }
+    .sk-card:hover::before { opacity: 1; }
+
+    /* Card accent colors */
+    .sk-card-orange {
+      border-color: rgba(255,144,48,0.24);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.48), 0 0 0 0 rgba(255,144,48,0), inset 0 0 50px rgba(255,144,48,0.04);
+      --card-streak: rgba(255,144,48,0.9);
+    }
+    .sk-card-orange:hover {
+      border-color: rgba(255,144,48,0.45);
+      box-shadow: 0 36px 80px rgba(0,0,0,0.52), 0 0 40px rgba(255,144,48,0.14), inset 0 0 60px rgba(255,144,48,0.06);
+    }
+
+    .sk-card-purple {
+      border-color: rgba(140,50,255,0.24);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.48), inset 0 0 50px rgba(140,50,255,0.04);
+      --card-streak: rgba(168,85,247,0.9);
+      --streak-delay: -1.4s;
+    }
+    .sk-card-purple:hover {
+      border-color: rgba(140,50,255,0.45);
+      box-shadow: 0 36px 80px rgba(0,0,0,0.52), 0 0 40px rgba(140,50,255,0.16), inset 0 0 60px rgba(140,50,255,0.06);
+    }
+
+    .sk-card-blue {
+      border-color: rgba(62,124,255,0.24);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.48), inset 0 0 50px rgba(62,124,255,0.04);
+      --card-streak: rgba(62,180,255,0.9);
+      --streak-delay: -2.8s;
+    }
+    .sk-card-blue:hover {
+      border-color: rgba(62,180,255,0.42);
+      box-shadow: 0 36px 80px rgba(0,0,0,0.52), 0 0 40px rgba(62,124,255,0.16), inset 0 0 60px rgba(62,124,255,0.06);
+    }
+
+    /* ── Card Header ── */
+    .sk-card-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .sk-card-icon-wrap {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: box-shadow 280ms ease;
+    }
+
+    .sk-card-orange .sk-card-icon-wrap {
+      color: #ffaa44;
+      border-color: rgba(255,170,68,0.28);
+      box-shadow: 0 0 28px rgba(255,144,48,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .sk-card-orange:hover .sk-card-icon-wrap {
+      box-shadow: 0 0 44px rgba(255,144,48,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .sk-card-purple .sk-card-icon-wrap {
+      color: #c878ff;
+      border-color: rgba(168,85,247,0.28);
+      box-shadow: 0 0 28px rgba(140,50,255,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .sk-card-purple:hover .sk-card-icon-wrap {
+      box-shadow: 0 0 44px rgba(140,50,255,0.42), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .sk-card-blue .sk-card-icon-wrap {
+      color: #60b0ff;
+      border-color: rgba(62,124,255,0.28);
+      box-shadow: 0 0 28px rgba(62,124,255,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .sk-card-blue:hover .sk-card-icon-wrap {
+      box-shadow: 0 0 44px rgba(62,180,255,0.42), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .sk-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f6f8ff;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+
+    .sk-card-sub {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .sk-card-orange .sk-card-sub { color: #ffaa44; }
+    .sk-card-purple .sk-card-sub { color: #c878ff; }
+    .sk-card-blue   .sk-card-sub { color: #60b0ff; }
+
+    /* ── Skill Pills ── */
+    .sk-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sk-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      color: rgba(235,240,255,0.92);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+      cursor: default;
+    }
+
+    .sk-pill:hover {
+      transform: translateX(4px);
+    }
+
+    .sk-card-orange .sk-pill {
+      background: linear-gradient(135deg, rgba(255,144,48,0.1), rgba(255,122,24,0.05));
+      border-color: rgba(255,144,48,0.2);
+    }
+    .sk-card-orange .sk-pill:hover {
+      background: linear-gradient(135deg, rgba(255,144,48,0.18), rgba(255,122,24,0.1));
+      border-color: rgba(255,144,48,0.36);
+      box-shadow: 0 4px 20px rgba(255,144,48,0.2);
+    }
+
+    .sk-card-purple .sk-pill {
+      background: linear-gradient(135deg, rgba(140,50,255,0.1), rgba(100,40,220,0.05));
+      border-color: rgba(140,50,255,0.2);
+    }
+    .sk-card-purple .sk-pill:hover {
+      background: linear-gradient(135deg, rgba(140,50,255,0.18), rgba(100,40,220,0.1));
+      border-color: rgba(168,85,247,0.36);
+      box-shadow: 0 4px 20px rgba(140,50,255,0.2);
+    }
+
+    .sk-card-blue .sk-pill {
+      background: linear-gradient(135deg, rgba(62,124,255,0.1), rgba(40,100,220,0.05));
+      border-color: rgba(62,124,255,0.2);
+    }
+    .sk-card-blue .sk-pill:hover {
+      background: linear-gradient(135deg, rgba(62,124,255,0.18), rgba(40,100,220,0.1));
+      border-color: rgba(62,180,255,0.36);
+      box-shadow: 0 4px 20px rgba(62,124,255,0.2);
+    }
+
+    .sk-pill-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Pill icon BG tints */
+    .sk-card-orange .sk-pill-icon { background: rgba(255,144,48,0.14); }
+    .sk-card-purple .sk-pill-icon { background: rgba(140,50,255,0.14); }
+    .sk-card-blue   .sk-pill-icon { background: rgba(62,124,255,0.14); }
+
+    /* ── Card Visual Panel ── */
+    .sk-card-visual {
+      position: relative;
+      height: 130px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(6,8,16,0.7);
+    }
+
+    /* Terminal visual */
+    .sk-visual-terminal .sk-win-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+    .sk-win-bar span {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+    .sk-win-bar span:nth-child(1) { background: rgba(255,94,98,0.7); }
+    .sk-win-bar span:nth-child(2) { background: rgba(255,190,80,0.7); }
+    .sk-win-bar span:nth-child(3) { background: rgba(80,220,120,0.7); }
+
+    .sk-term-lines { padding: 10px 14px; display: grid; gap: 8px; }
+    .sk-term-lines span {
+      display: block; height: 6px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,144,48,0.7), rgba(168,85,247,0.5), rgba(62,124,255,0.4));
+    }
+    .sk-term-lines span:nth-child(1) { width: 72%; }
+    .sk-term-lines span:nth-child(2) { width: 52%; animation: skLinePulse 2.8s ease-in-out infinite; }
+    .sk-term-lines span:nth-child(3) { width: 84%; animation: skLinePulse 2.8s ease-in-out infinite 0.6s; }
+    .sk-term-cursor {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: #ff9030;
+      border-radius: 1px;
+      margin-left: 2px;
+      animation: skBlink 1s step-start infinite;
+      box-shadow: 0 0 8px rgba(255,144,48,0.7);
+    }
+    @keyframes skBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+    @keyframes skLinePulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.5; }
+    }
+
+    .sk-term-orbit {
+      position: absolute;
+      right: -18px; bottom: -22px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,144,48,0.2);
+    }
+    .sk-term-orbit::before {
+      content: ""; position: absolute; inset: 12px;
+      border-radius: 50%; border: 1px solid rgba(168,85,247,0.15);
+    }
+    .sk-term-orbit::after {
+      content: ""; position: absolute; inset: 24px;
+      border-radius: 50%; border: 1px solid rgba(62,124,255,0.12);
+    }
+
+    /* Browser visual */
+    .sk-visual-browser .sk-browser-bar {
+      height: 28px;
+      background: linear-gradient(90deg, rgba(140,50,255,0.24), rgba(62,124,255,0.24));
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; gap: 6px; padding: 0 10px;
+    }
+    .sk-browser-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+    .sk-browser-url {
+      flex: 1; height: 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.1); margin-left: 4px;
+    }
+
+    .sk-browser-body {
+      position: absolute;
+      inset: 28px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sk-browser-block {
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      animation: skBlockPulse 3s ease-in-out infinite;
+    }
+    .sk-browser-block:nth-child(2) { animation-delay: -1s; }
+    .sk-browser-block:nth-child(3) { animation-delay: -2s; }
+    @keyframes skBlockPulse {
+      0%,100% { opacity: 0.7; }
+      50%      { opacity: 1; }
+    }
+
+    /* Analytics visual */
+    .sk-visual-analytics {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px 12px;
+    }
+
+    .sk-bar {
+      flex: 1;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, rgba(62,180,255,0.7), rgba(140,50,255,0.8));
+      box-shadow: 0 0 16px rgba(62,180,255,0.2);
+      transition: height 0.4s ease;
+      animation: skBarGrow 3s ease-in-out infinite;
+    }
+    .sk-bar:nth-child(1) { height: 55%; animation-delay:0s; }
+    .sk-bar:nth-child(2) { height: 82%; animation-delay:-0.4s; }
+    .sk-bar:nth-child(3) { height: 64%; animation-delay:-0.8s; }
+    .sk-bar:nth-child(4) { height: 90%; animation-delay:-1.2s; background: linear-gradient(180deg, rgba(255,80,130,0.7), rgba(140,50,255,0.8)); }
+    .sk-bar:nth-child(5) { height: 70%; animation-delay:-1.6s; }
+
+    @keyframes skBarGrow {
+      0%,100% { filter: brightness(1); }
+      50%      { filter: brightness(1.3); }
+    }
+
+    .sk-chart-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 20% 25%;
+      pointer-events: none;
+    }
+
+    /* ── Quote Bar ── */
+    .sk-quote {
+      position: relative;
+      z-index: 5;
+      margin-top: 24px;
+      padding: 20px 28px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 8% 50%, rgba(255,144,48,0.08), transparent 40%),
+        linear-gradient(135deg, rgba(14,14,28,0.92), rgba(8,10,18,0.95));
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.44), inset 0 1px 0 rgba(255,255,255,0.04);
+      backdrop-filter: blur(24px);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    .sk-quote::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,144,48,0.4), rgba(168,85,247,0.4), rgba(62,180,255,0.4), transparent);
+    }
+
+    .sk-quote-star {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.14), rgba(255,144,48,0.06) 50%, rgba(8,10,20,0.8));
+      border: 1px solid rgba(255,144,48,0.3);
+      box-shadow: 0 0 24px rgba(255,144,48,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: skStarPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes skStarPulse {
+      0%,100% { box-shadow: 0 0 24px rgba(255,144,48,0.2), inset 0 1px 0 rgba(255,255,255,0.1); }
+      50%      { box-shadow: 0 0 44px rgba(255,144,48,0.42), inset 0 1px 0 rgba(255,255,255,0.14); }
+    }
+
+    .sk-quote-text {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(15px, 1.8vw, 17px);
+      font-weight: 500;
+      color: rgba(230,235,255,0.82);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    .sk-quote-particles {
+      margin-left: auto;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      opacity: 0.5;
+    }
+
+    .sk-quote-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      animation: skDotPulse 2s ease-in-out infinite;
+    }
+    .sk-quote-dot:nth-child(2) { animation-delay: -0.4s; background: rgba(255,144,48,0.8); }
+    .sk-quote-dot:nth-child(3) { animation-delay: -0.8s; background: rgba(168,85,247,0.8); }
+    .sk-quote-dot:nth-child(4) { animation-delay: -1.2s; }
+    .sk-quote-dot:nth-child(5) { animation-delay: -1.6s; background: rgba(62,180,255,0.8); }
+    .sk-quote-dot:nth-child(6) { animation-delay: -2s; }
+
+    @keyframes skDotPulse {
+      0%,100% { transform: scale(1); opacity: 0.5; }
+      50%      { transform: scale(1.5); opacity: 1; }
+    }
+
+    /* ── Footer ── */
+    body.skills-page .site-footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: rgba(150,160,180,0.6);
+      font-size: 13px;
+    }
+
+    /* ── Reveal animation ── */
+    .sk-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+    .sk-reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .sk-reveal-d1 { transition-delay: 80ms; }
+    .sk-reveal-d2 { transition-delay: 180ms; }
+    .sk-reveal-d3 { transition-delay: 280ms; }
+    .sk-reveal-d4 { transition-delay: 380ms; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .sk-cards { grid-template-columns: repeat(2, 1fr); }
+      .sk-orb-1, .sk-orb-3, .sk-orb-5, .sk-orb-8 { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .sk-cards { grid-template-columns: 1fr; }
+      .sk-orb { display: none; }
+      .sk-hero { padding-top: 56px; }
+      .sk-quote { flex-wrap: wrap; }
+      .sk-quote-particles { display: none; }
+    }
+  </style>
+</head>
+<body data-page="skills" class="skills-page">
+
+  <!-- Background -->
+  <div class="sk-bg" aria-hidden="true">
+    <div class="sk-grid"></div>
+    <div class="sk-blob sk-blob-1"></div>
+    <div class="sk-blob sk-blob-2"></div>
+    <div class="sk-blob sk-blob-3"></div>
+    <div class="sk-blob sk-blob-4"></div>
+    <div class="sk-neon-line sk-neon-line-1"></div>
+    <div class="sk-neon-line sk-neon-line-2"></div>
+    <div class="sk-particles" id="skParticles"></div>
+  </div>
+
+  <!-- Mouse glow -->
+  <div class="sk-mouse-glow" id="skMouseGlow" aria-hidden="true"></div>
+
+  <!-- Floating Orbs -->
+  <div class="sk-orb sk-orb-1" aria-hidden="true">😎</div>
+  <div class="sk-orb sk-orb-2" aria-hidden="true">🚀</div>
+  <div class="sk-orb sk-orb-3" aria-hidden="true">🧠</div>
+  <div class="sk-orb sk-orb-4" aria-hidden="true">🤩</div>
+  <div class="sk-orb sk-orb-5" aria-hidden="true">🔥</div>
+  <div class="sk-orb sk-orb-6" aria-hidden="true">💡</div>
+  <div class="sk-orb sk-orb-7" aria-hidden="true">⚡</div>
+  <div class="sk-orb sk-orb-8" aria-hidden="true">💜</div>
+
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">KK</div>
+        <span class="brand-text">Khushi Kankheria</span>
+      </div>
+      <nav class="nav-pill" aria-label="Main navigation">
+        <a href="index.html"      class="nav-link" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10.5V20h5v-5h3v5h5v-9.5"/></svg><span>Home</span></a>
+        <a href="skills.html"     class="nav-link" data-page="skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 7l4 10 4-10"/></svg><span>Skills</span></a>
+        <a href="projects.html"   class="nav-link" data-page="projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v11h-15zM8 6.5V4h8v2.5M9 11h6"/></svg><span>Projects</span></a>
+        <a href="publication.html" class="nav-link" data-page="publication"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h6a3 3 0 0 1 3 3V19a2.5 2.5 0 0 0-2.5-2.5H5zM19 5.5h-6a3 3 0 0 0-3 3V19a2.5 2.5 0 0 1 2.5-2.5H19z"/></svg><span>Research</span></a>
+        <a href="positions.html"  class="nav-link" data-page="positions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.8 8l5.2 1-3.8 3.7.9 5.3-4.9-2.6-4.9 2.6.9-5.3L4.4 9l5.2-1z"/></svg><span>Positions</span></a>
+        <a href="experience.html" class="nav-link" data-page="experience"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h5A2.5 2.5 0 0 1 17 5.5V7m-10 0h10v11H7zM7 11h10"/></svg><span>Experience</span></a>
+        <a href="contact.html"    class="nav-link" data-page="contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span>Contact</span></a>
+      </nav>
+      <a href="contact.html" class="nav-cta">Let's Connect <span aria-hidden="true">✦</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="sk-page">
+
+      <!-- Hero -->
+      <section class="sk-hero sk-reveal" aria-labelledby="skills-heading">
+        <h1 class="sk-hero-title" id="skills-heading">
+          <span class="t-white">Skills &amp; </span><span class="t-grad">Technologies</span>
+        </h1>
+        <div class="sk-hero-divider" aria-hidden="true"></div>
+        <p class="sk-hero-sub">
+          Technologies I work with to build intelligent and scalable digital solutions.
+        </p>
+      </section>
+
+      <!-- 3 Cards -->
+      <div class="sk-cards" role="list">
+
+        <!-- Card 1 · Programming -->
+        <article class="sk-card sk-card-orange sk-reveal sk-reveal-d1" role="listitem">
+          <!-- Visual -->
+          <div class="sk-card-visual sk-visual-terminal" aria-hidden="true">
+            <div class="sk-win-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="sk-term-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+              <div class="sk-term-cursor"></div>
+            </div>
+            <div class="sk-term-orbit"></div>
+          </div>
+
+          <!-- Header -->
+          <div class="sk-card-head">
+            <div class="sk-card-icon-wrap" aria-hidden="true">&lt;/&gt;</div>
+            <h2 class="sk-card-title">Programming</h2>
+            <p class="sk-card-sub">Programming Languages</p>
+          </div>
+
+          <!-- Pills -->
+          <ul class="sk-pills" aria-label="Programming skills">
+            <li class="sk-pill">
+              <span class="sk-pill-icon" aria-hidden="true">🐍</span>
+              Python
+            </li>
+            <li class="sk-pill">
+              <span class="sk-pill-icon" aria-hidden="true">⚙️</span>
+              C++
+            </li>
+            <li class="sk-pill">
+              <span class="sk-pill-icon" aria-hidden="true">🗄️</span>
+              SQL
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 2 · Web Development -->
+        <article class="sk-card sk-card-purple sk-reveal sk-reveal-d2" role="listitem">
+          <!-- Visual -->
+          <div class="sk-card-visual sk-visual-browser" aria-hidden="true">
+            <div class="sk-browser-bar">
+              <div class="sk-browser-dot"></div>
+              <div class="sk-browser-dot"></div>
+              <div class="sk-browser-dot"></div>
+              <div class="sk-browser-url"></div>
+            </div>
+            <div class="sk-browser-body">
+              <div class="sk-browser-block"></div>
+              <div class="sk-browser-block"></div>
+              <div class="sk-browser-block"></div>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div class="sk-card-head">
+            <div class="sk-card-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h2 class="sk-card-title">Web Development</h2>
+            <p class="sk-card-sub">Web Technologies</p>
+          </div>
+
+          <!-- Pills -->
+          <ul class="sk-pills" aria-label="Web development skills">
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">🌐</span>HTML5 &amp; CSS3</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">⚡</span>JavaScript</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">⚛️</span>React</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">🟢</span>Node.js &amp; Express</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">🍃</span>MongoDB</li>
+          </ul>
+        </article>
+
+        <!-- Card 3 · Data Analytics -->
+        <article class="sk-card sk-card-blue sk-reveal sk-reveal-d3" role="listitem">
+          <!-- Visual -->
+          <div class="sk-card-visual sk-visual-analytics" aria-hidden="true">
+            <div class="sk-chart-grid"></div>
+            <div class="sk-bar"></div>
+            <div class="sk-bar"></div>
+            <div class="sk-bar"></div>
+            <div class="sk-bar"></div>
+            <div class="sk-bar"></div>
+          </div>
+
+          <!-- Header -->
+          <div class="sk-card-head">
+            <div class="sk-card-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h2 class="sk-card-title">Data Analytics</h2>
+            <p class="sk-card-sub">Analytics &amp; BI</p>
+          </div>
+
+          <!-- Pills -->
+          <ul class="sk-pills" aria-label="Data analytics skills">
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">🤖</span>Machine Learning</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">📊</span>Data Visualization</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">🏗️</span>Data Warehousing</li>
+            <li class="sk-pill"><span class="sk-pill-icon" aria-hidden="true">📈</span>Power BI</li>
+          </ul>
+        </article>
+
+      </div><!-- /sk-cards -->
+
+      <!-- Quote Bar -->
+      <div class="sk-quote sk-reveal sk-reveal-d4" role="complementary" aria-label="Personal philosophy">
+        <div class="sk-quote-star" aria-hidden="true">✦</div>
+        <p class="sk-quote-text">
+          Always exploring new technologies and building solutions that make an impact.
+        </p>
+        <div class="sk-quote-particles" aria-hidden="true">
+          <div class="sk-quote-dot"></div>
+          <div class="sk-quote-dot"></div>
+          <div class="sk-quote-dot"></div>
+          <div class="sk-quote-dot"></div>
+          <div class="sk-quote-dot"></div>
+          <div class="sk-quote-dot"></div>
+        </div>
+      </div>
+
+    </div><!-- /sk-page -->
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed &amp; Built by Khushi Kankheria</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // ── Active nav link ──
+    document.querySelectorAll('.nav-link').forEach(l => {
+      if (l.dataset.page === 'skills') l.classList.add('active');
+    });
+
+    // ── Mouse glow ──
+    const mouseGlow = document.getElementById('skMouseGlow');
+    document.addEventListener('mousemove', e => {
+      mouseGlow.style.left = e.clientX + 'px';
+      mouseGlow.style.top  = e.clientY + 'px';
+    });
+
+    // ── Particles ──
+    (function spawnParticles() {
+      const container = document.getElementById('skParticles');
+      if (!container) return;
+      const glows = ['rgba(255,144,48,0.7)', 'rgba(168,85,247,0.7)', 'rgba(62,180,255,0.7)', 'rgba(255,80,130,0.6)', 'rgba(255,255,255,0.5)'];
+      for (let i = 0; i < 32; i++) {
+        const p = document.createElement('div');
+        p.className = 'sk-particle';
+        const sz = (Math.random() * 3 + 1.5).toFixed(1) + 'px';
+        p.style.cssText = `--x:${(Math.random()*98).toFixed(1)}%;--y:${(Math.random()*98).toFixed(1)}%;--sz:${sz};--gl:${glows[i % glows.length]};--dur:${(Math.random()*6+5).toFixed(1)}s;animation-delay:-${(Math.random()*8).toFixed(1)}s`;
+        container.appendChild(p);
+      }
+    })();
+
+    // ── Scroll reveal ──
+    (function initReveal() {
+      const els = document.querySelectorAll('.sk-reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+</html>

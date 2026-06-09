@@ -6,11 +6,18 @@
   <title>Khushi Kankheria | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="background-grid"></div>
+<body data-page="home">
+  <div class="home-backdrop" aria-hidden="true">
+    <div class="home-grid"></div>
+    <div class="home-glow home-glow-1"></div>
+    <div class="home-glow home-glow-2"></div>
+    <div class="home-glow home-glow-3"></div>
+    <div class="home-mouse-glow"></div>
+    <div class="home-particles" id="homeParticles"></div>
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -19,335 +26,94 @@
         <span class="brand-text">Khushi Kankheria</span>
       </div>
       <nav class="nav-pill">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="index.html" class="nav-link" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10.5V20h5v-5h3v5h5v-9.5"/></svg><span>Home</span></a>
+        
+        <a href="skills.html" class="nav-link" data-page="skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 7l4 10 4-10"/></svg><span>Skills</span></a>
+        <a href="projects.html" class="nav-link" data-page="projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v11h-15zM8 6.5V4h8v2.5M9 11h6"/></svg><span>Projects</span></a>
+        <a href="publication.html" class="nav-link" data-page="publication"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h6a3 3 0 0 1 3 3V19a2.5 2.5 0 0 0-2.5-2.5H5zM19 5.5h-6a3 3 0 0 0-3 3V19a2.5 2.5 0 0 1 2.5-2.5H19z"/></svg><span>Research</span></a>
+        <a href="positions.html" class="nav-link" data-page="positions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.8 8l5.2 1-3.8 3.7.9 5.3-4.9-2.6-4.9 2.6.9-5.3L4.4 9l5.2-1z"/></svg><span>Positions</span></a>
+        <a href="experience.html" class="nav-link" data-page="experience"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h5A2.5 2.5 0 0 1 17 5.5V7m-10 0h10v11H7zM7 11h10"/></svg><span>Experience</span></a>
+        <a href="contact.html" class="nav-link" data-page="contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span>Contact</span></a>
       </nav>
+      <a href="contact.html" class="nav-cta">Let's Connect <span aria-hidden="true">✦</span></a>
     </div>
   </header>
 
-  <main>
-    <section id="home" class="section hero">
-      <div class="section-inner hero-inner">
-        <p class="eyebrow">Merging AI, data and secure systems</p>
-        <h1 class="hero-title">
-          Hi! I'm <span class="hero-name">Khushi</span> Kankheria
-        </h1>
-        <p class="hero-subtitle">
-          an AI and Machine Learning developer who loves building secure, data-driven, real-world solutions.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="primary-button">Show my work</a>
-          <a href="#contact" class="ghost-button">Contact me</a>
-        </div>
-      </div>
-    </section>
+  <main class="home-main">
+    <section class="home-hero in-view" id="cv">
+      <div class="home-stage">
+        <div class="floating-orb orb-sunglasses">😎</div>
+        <div class="floating-orb orb-flame">🔥</div>
+        <div class="floating-orb orb-rocket">🚀</div>
+        <div class="floating-orb orb-spark">✨</div>
+        <div class="floating-orb orb-diamond">💫</div>
+        <div class="floating-orb orb-heart">💜</div>
+        <div class="floating-orb orb-star">🤩</div>
+        <div class="floating-orb orb-bolt">⚡</div>
+        <div class="floating-orb orb-bulb">💡</div>
+        <div class="floating-orb orb-halo">😇</div>
 
-    <section id="about" class="section">
-      <div class="section-inner two-column about-layout">
-        <div class="about-illustration">
-          <div class="avatar-square">
-            <span class="avatar-emoji">👩‍💻</span>
-          </div>
-        </div>
-        <div class="section-content">
-          <div class="section-heading">
-            <h2>About</h2>
-            <p>Who I am and what I do</p>
-          </div>
-          <p>
-            I am an Artificial Intelligence and Machine Learning undergraduate at
-            Indira Gandhi Delhi Technical University for Women. I enjoy working at the
-            intersection of machine learning, full-stack development, and thoughtful product design.
+        <div class="home-copy">
+          <h1 class="hero-title">
+            <span class="hero-title-top">Hi! I’m</span>
+            <span class="hero-name-line">Khushi</span>
+            <span class="hero-name-line hero-name-accent">Kankheria</span>
+          </h1>
+
+          <p class="hero-description">
+            I build intelligent, secure and scalable solutions that solve real-world problems.
           </p>
-          <p>
-            My experience spans explainable AI for cyber-threat detection, 
-            multimodal generative AI, and deepfake detection of AI-generated 
-            content. I enjoy turning complex ideas into intuitive products that create real value for users.
-          </p>
-          <p>
-            Outside of projects, I actively explore new research, participate in tech
-            communities and mentor peers, always looking for opportunities to learn and collaborate.
-          </p>
-        </div>
-      </div>
-    </section>
 
-    <section id="skills" class="section">
-      <div class="section-inner">
-        <div class="section-heading center">
-          <h2>Skills</h2>
-          <p>Technologies I work with</p>
-        </div>
-        <div class="skills-grid">
-          <div class="card">
-            <h3>Programming</h3>
-            <p class="skills-subtitle">Programming languages</p>
-            <div class="tech-icons">
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo">
-                <span class="tech-label">Python</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo">
-                <span class="tech-label">C++</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL database logo">
-                <span class="tech-label">SQL</span>
-              </div>
-            </div>
+          <div class="hero-actions">
+            <a href="projects.html" class="hero-button hero-button-primary">View My Work <span aria-hidden="true">→</span></a>
+            <a href="https://drive.google.com/file/d/1sJ95F7Vgp1329HIttLlykJ82999Tx1XD/view?usp=sharing" class="hero-button hero-button-secondary">Resume <span aria-hidden="true">⇣</span></a>
           </div>
-          <div class="card">
-            <h3>Web Development</h3>
-            <p class="skills-subtitle">Web technologies</p>
-            <div class="tech-icons">
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo">
-                <span class="tech-label">HTML</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo">
-                <span class="tech-label">CSS</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo">
-                <span class="tech-label">JavaScript</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo">
-                <span class="tech-label">React</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo">
-                <span class="tech-label">Node.js</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express logo">
-                <span class="tech-label">Express</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB logo">
-                <span class="tech-label">MongoDB</span>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Data Analytics</h3>
-            <p class="skills-subtitle">Analytics & BI</p>
-            <div class="tech-icons">
-              <div class="tech-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="Machine Learning icon">
-                <span class="tech-label">Machine Learning</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgEOogylWB8xOZ3OZjqMHA-Alt_dRMniI7ig&s" alt="Data Visualization icon">
-                <span class="tech-label">Data Visualization</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://cdn.simpleicons.org/snowflake/00B5E2" alt="Data Warehousing icon">
-                <span class="tech-label">Data Warehousing</span>
-              </div>
-              <div class="tech-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/New_Power_BI_Logo.svg/500px-New_Power_BI_Logo.svg.png" alt="Power BI icon">
-                <span class="tech-label">Power BI</span>
-              </div>
+
+          <div class="social-block">
+            <span class="social-label">Connect with me</span>
+            <div class="social-row">
+              <a href="https://www.linkedin.com/in/khushi-kankheria-0b1751256/" aria-label="LinkedIn" class="social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.48 1 4.98 2.12 4.98 3.5ZM.24 8.98h4.48V24H.24V8.98Zm8.74 0h4.3v2.06h.06c.6-1.13 2.06-2.32 4.25-2.32 4.55 0 5.39 2.99 5.39 6.88V24h-4.48v-7.2c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.88-2.77 3.81V24H8.98V8.98Z"/></svg>
+              </a>
+              <a href="https://github.com/Khushikankheria" aria-label="GitHub" class="social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 .5C5.73.5.75 5.48.75 11.76c0 4.95 3.19 9.14 7.61 10.62.56.1.77-.24.77-.54 0-.27-.01-1-.02-1.96-3.09.67-3.75-1.49-3.75-1.49-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.44.39-.73.71-.9-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.41.11-2.94 0 0 .95-.3 3.12 1.15a10.8 10.8 0 012.84-.38c.96 0 1.92.13 2.83.38 2.17-1.45 3.12-1.15 3.12-1.15.61 1.53.23 2.66.11 2.94.72.78 1.16 1.78 1.16 3 0 4.28-2.61 5.22-5.09 5.5.4.35.76 1.05.76 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.65.78.54C19.07 20.9 22.25 16.71 22.25 11.76 22.25 5.48 17.27.5 11 .5Z"/></svg>
+              </a>
+              <a href="https://x.com/KankheriaK" aria-label="Twitter" class="social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.633 7.997c.013.18.013.36.013.541 0 5.512-4.194 11.866-11.866 11.866A11.8 11.8 0 0 1 1.5 18.52a8.36 8.36 0 0 0 6.16-1.723A4.182 4.182 0 0 1 3.76 13.9a5.27 5.27 0 0 0 .786.063 4.42 4.42 0 0 0 1.1-.143 4.177 4.177 0 0 1-3.35-4.095v-.053a4.2 4.2 0 0 0 1.89.529A4.18 4.18 0 0 1 2.88 4.635a11.86 11.86 0 0 0 8.61 4.367 4.713 4.713 0 0 1-.103-.955 4.177 4.177 0 0 1 7.225-2.855 8.225 8.225 0 0 0 2.649-1.01 4.17 4.17 0 0 1-1.835 2.304 8.36 8.36 0 0 0 2.398-.657 8.98 8.98 0 0 1-2.194 2.268Z"/></svg>
+              </a>
+              
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="projects" class="section">
-      <div class="section-inner">
-        <div class="section-heading center">
-          <h2>Projects</h2>
-          <p>A small selection of recent work</p>
-        </div>
-        <div class="card-grid">
-          <article class="card project-card">
-            <div class="card-body">
-              <h3>EdLearn – AI-powered learning platform</h3>
-              <p>
-                Interactive web-based platform that provides subject-wise notes, tracks user progress
-                and offers personalized learning paths to improve engagement and outcomes.
-              </p>
-              <p class="meta">
-                HTML, CSS, React, Express, MongoDB
-              </p>
-              <a class="project-link" href="https://github.com/Khushikankheria/Education-Learning" target="_blank" rel="noreferrer">
-                View project
-              </a>
-            </div>
-          </article>
-          <article class="card project-card">
-            <div class="card-body">
-              <h3>Stock Market Risk Management</h3>
-              <p>
-                Deep reinforcement learning model using PPO to manage risk in high-volatility
-                stock trading, optimizing decisions under uncertainty.
-              </p>
-              <p class="meta">
-                Python, Deep Learning, Reinforcement Learning
-              </p>
-              <a class="project-link" href="https://github.com/Khushikankheria/Negative-RL-Stock-Model" target="_blank" rel="noreferrer">
-                View project
-              </a>
-            </div>
-          </article>
-          <article class="card project-card">
-            <div class="card-body">
-              <h3>Cyber Threat Detection Using XAI</h3>
-              <p>
-                Explainable AI-based system that detects cyber threats using ensemble models and SHAP,
-                providing transparent reasoning for security decisions.
-              </p>
-              <p class="meta">
-                Python, Random Forest, SHAP, Explainable AI
-              </p>
-              <a class="project-link" href="https://github.com/Khushikankheria/Cyber-Security-Detection-Using-SHAP" target="_blank" rel="noreferrer">
-                View project
-              </a>
-            </div>
-          </article>
-          <article class="card project-card">
-            <div class="card-body">
-              <h3>Deepfake Detection System</h3>
-              <p>
-                AI-powered deepfake detection system using Mesonet to improve content moderation
-                and reduce harmful misinformation across video platforms.
-              </p>
-              <p>
-                Detected deepfake videos with 95% accuracy while lowering falsely approved content by 80%.
-              </p>
-              <p class="meta">
-                Python, Mesonet, Image Processing
-              </p>
-              <a class="project-link" href="https://github.com/Khushikankheria/DeepFake-Detection" target="_blank" rel="noreferrer">
-                View project
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+        <div class="home-visual">
+          <div class="profile-orbit profile-orbit-left"></div>
+          <div class="profile-orbit profile-orbit-right"></div>
 
-    <section id="experience" class="section">
-      <div class="section-inner">
-        <div class="section-heading center">
-          <h2>Experience</h2>
-          <p>Where I have worked and contributed</p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-line"></div>
-          <ul class="timeline-list">
-            <li class="timeline-item left">
-              <div class="timeline-marker"><span>1</span></div>
-              <div class="timeline-card">
-                <h3>🧪 Research Intern</h3>
-                <p class="meta">Explainable AI for Cyber-Threat Detection</p>
-                <p>
-                  Built an explainable AI-based system for cyber-threat detection, leveraging SHAP
-                  for model interpretability and ensemble learning to enhance detection accuracy.
-                </p>
+          <div class="profile-card">
+            <div class="profile-ring"></div>
+            <div class="profile-portrait">
+              <div class="portrait-halo"></div>
+              <div class="portrait-face">
+                <div class="portrait-initials">KK</div>
               </div>
-            </li>
+            </div>
 
-            <li class="timeline-item right">
-              <div class="timeline-marker"><span>2</span></div>
-              <div class="timeline-card">
-                <h3>🧠 Generative AI & Prompt Engineering Intern – Sansofttech</h3>
-                <p class="meta">Multimodal Generative AI</p>
-                <p>
-                  Engineered a multimodal content-generation pipeline with custom prompts, enabling
-                  the AI to generate high-quality memes combining images and text.
-                </p>
+            <div class="availability-card">
+              <span class="availability-dot"></span>
+              <div>
+                <span class="availability-label">Available for</span>
+                <strong>Internship / Full-time</strong>
               </div>
-            </li>
+            </div>
 
-            <li class="timeline-item left">
-              <div class="timeline-marker"><span>3</span></div>
-              <div class="timeline-card">
-                <h3>🛡️ Cyber Security Intern – Gurugram Police</h3>
-                <p class="meta">Analysis of AI-generated content</p>
-                <p>
-                  Conducted analysis of AI-generated videos to detect deepfake content and reduce
-                  the spread of misleading or harmful media.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section-inner">
-        <div class="section-heading center">
-          <h2>Contact</h2>
-          <p>GetInTouch();</p>
-        </div>
-
-        <div class="contact-hero">
-          <ul class="contact-icons">
-            <li>
-              <a href="https://www.linkedin.com/in/khushi-kankheria-0b1751256/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-                  <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4zM8.5 8h3.8v2.05h.05c.53-1 1.82-2.05 3.76-2.05 4.02 0 4.77 2.65 4.77 6.1V23h-4v-6.6c0-1.58-.03-3.62-2.21-3.62-2.22 0-2.56 1.73-2.56 3.51V23h-4z"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Khushikankheria" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2a10 10 0 0 0-3.16 19.5c.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.46-1.17-1.12-1.48-1.12-1.48-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.66.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86 0 1.34-.01 2.42-.01 2.75 0 .26.18.58.69.48A10 10 0 0 0 12 2z"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:khushikankheria01@gmail.com" aria-label="Email">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-                  <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/>
-                </svg>
-              </a>
-            </li>
-          </ul>
-
-          <div class="contact-emoji">
-            <span class="avatar-emoji">👩‍💻</span>
+            <div class="profile-caret" aria-hidden="true">⌄</div>
           </div>
         </div>
-
-        <div class="section-content contact-layout">
-          <form class="contact-form">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" type="text" required>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" type="email" required>
-            </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="primary-button full-width">Send message</button>
-          </form>
-        </div>
       </div>
+
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="section-inner footer-inner">
-      <p>© <span id="year"></span> <span class="brand-mark footer-mark">KK</span> Khushi Kankheria. All rights reserved.</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>
